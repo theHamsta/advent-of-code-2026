@@ -10,16 +10,25 @@ fn find_solution(barcode: &str) -> anyhow::Result<usize> {
         .find(|&cycle_len| {
             instruction.clear();
             instruction.resize(cycle_len, b'?');
-            for (i, b) in barcode.as_bytes().iter().enumerate() {
+            let mut j = 0;
+            for b in barcode.as_bytes().iter() {
                 if *b == b'?' {
+                    j += 1;
+                    if j == cycle_len {
+                        j = 0;
+                    }
                     continue;
                 }
-                let inst_char = &mut instruction[i % cycle_len];
+                let inst_char = unsafe { instruction.get_unchecked_mut(j) };
                 if *inst_char == b'?' {
                     *inst_char = *b;
                 }
                 if *inst_char != *b {
                     return false;
+                }
+                j += 1;
+                if j == cycle_len {
+                    j = 0;
                 }
             }
             true
