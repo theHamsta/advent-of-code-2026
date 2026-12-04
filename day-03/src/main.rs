@@ -5,9 +5,11 @@ use itertools::Itertools;
 const INSTRUCTIONS: [u8; 6] = *b"roygbv";
 
 fn find_solution(barcode: &str) -> anyhow::Result<usize> {
+    let mut instruction = vec![];
     (1usize..barcode.len() + 1)
         .find(|&cycle_len| {
-            let mut instruction = vec![b'?'; cycle_len];
+            instruction.clear();
+            instruction.resize(cycle_len, b'?');
             for (i, b) in barcode.as_bytes().iter().enumerate() {
                 if *b == b'?' {
                     continue;
