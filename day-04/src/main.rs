@@ -1,5 +1,7 @@
 //use regex::Regex;
 
+use std::mem::DropGuard;
+
 use itertools::Itertools;
 
 const INSTRUCTIONS: [u8; 6] = *b"roygbv";
@@ -12,23 +14,21 @@ fn find_solution(barcode: &str) -> anyhow::Result<usize> {
             instruction.resize(cycle_len, b'?');
             let mut j = 0;
             for b in barcode.as_bytes().iter() {
-                if *b == b'?' {
-                    j += 1;
-                    if j == cycle_len {
-                        j = 0;
+                let j = DropGuard::new(&mut j, |j| {
+                    *j += 1;
+                    if *j == cycle_len {
+                        *j = 0;
                     }
+                });
+                if *b == b'?' {
                     continue;
                 }
-                let inst_char = unsafe { instruction.get_unchecked_mut(j) };
+                let inst_char = unsafe { instruction.get_unchecked_mut(**j) };
                 if *inst_char == b'?' {
                     *inst_char = *b;
                 }
                 if *inst_char != *b {
                     return false;
-                }
-                j += 1;
-                if j == cycle_len {
-                    j = 0;
                 }
             }
             true
