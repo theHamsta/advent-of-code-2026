@@ -119,7 +119,7 @@ fn main() -> anyhow::Result<()> {
                         inv_coordinates.insert((cur_coord.0 + dir.0, cur_coord.1 + dir.1), *next);
 
                         //draw_coorindates(&inv_coordinates);
-                        assert!(
+                        debug_assert!(
                             coordinates.values().count() == coordinates.values().unique().count(),
                             "not unique {coordinates:?}"
                         );
@@ -159,7 +159,7 @@ fn main() -> anyhow::Result<()> {
                         }
                         //unmatched @ [_a, _b, ..] => {
                         //dbg!(&coordinates, k, unmatched);
-                        //assert!(
+                        //debug_assert!(
                         //coordinates.values().count() == coordinates.values().unique().count()
                         //);
                         //panic!("{unmatched:?}")
@@ -203,7 +203,7 @@ fn main() -> anyhow::Result<()> {
             dbg!(coordinates.len() == connections.len());
 
             //draw_coorindates(&inv_coordinates);
-            assert!(coordinates.values().count() == coordinates.values().unique().count());
+            debug_assert!(coordinates.values().count() == coordinates.values().unique().count());
             let goal_coord = coordinates[&goal_id];
             let goal_cord = (
                 goal_coord.0 + offset_x.unwrap(),
