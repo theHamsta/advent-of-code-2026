@@ -51,19 +51,19 @@ fn main() -> anyhow::Result<()> {
         let mut password = seed.as_bytes().to_vec();
         let mut step = 1usize;
         while password.len() < start as usize - 1 + length as usize {
-            assert_eq!(password.len(), seed_len + (step * (step - 1)) / 2);
+            debug_assert_eq!(password.len(), seed_len + (step * (step - 1)) / 2);
 
             for j in (step - 1..step - 1 + step).rev() {
                 password.push(password[j]);
             }
             for i in 0..step {
-                assert_eq!(
+                debug_assert_eq!(
                     password[seed_len + (step * (step - 1)) / 2 + i],
                     password[2 * step - 2 - i]
                 );
             }
 
-            assert_eq!(password.len(), seed_len + ((step + 1) * step) / 2);
+            debug_assert_eq!(password.len(), seed_len + ((step + 1) * step) / 2);
 
             //dbg!(step);
             //dbg!(password.len());
@@ -91,7 +91,7 @@ fn main() -> anyhow::Result<()> {
             for i in 0..step {
                 let a = seed_len + (step * (step - 1)) / 2 + i;
                 let b = 2 * step - 2 - i;
-                assert!(b < a, "{b} < {a}");
+                debug_assert!(b < a, "{b} < {a}");
                 for p in positions_needed.iter_mut() {
                     if *p == a {
                         *p = b;
