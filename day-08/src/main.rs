@@ -5,6 +5,7 @@ fn password_lenght_after_step(seed_len: usize, step: usize) -> usize {
     seed_len + ((step + 1) * step) / 2
 }
 
+// if your quadratic solution formula doesn't work 🤷
 fn steps_needed(seed_len: usize, max_len: usize) -> usize {
     let mut steps_needed = 1;
     let mut password_len = 0usize;
