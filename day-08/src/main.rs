@@ -6,7 +6,12 @@ fn password_lenght_after_step(seed_len: usize, step: usize) -> usize {
 }
 
 // if your quadratic solution formula doesn't work 🤷
+// or is slower
 fn steps_needed(seed_len: usize, max_len: usize) -> usize {
+    //let d = (max_len - seed_len) as u128;
+    //// Integer equivalent of ceil((sqrt(8d + 1) - 1) / 2)
+    //let steps_needed = ((8 * d).isqrt() + 1).div_ceil(2) as usize;
+
     let mut steps_needed = 1;
     let mut password_len = 0usize;
     while password_len <= max_len {
