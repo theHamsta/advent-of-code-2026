@@ -36,15 +36,6 @@ fn plot_region_with_state(region: &[&[u8]], state: &[(usize, usize)]) {
     sleep(Duration::from_millis(100));
 }
 
-fn hamming_to_next_shelter(robot: (usize, usize), shelters: &[(usize, usize)]) -> usize {
-    assert!(!shelters.is_empty());
-    shelters
-        .iter()
-        .map(|s| (s.0.abs_diff(robot.0)) + s.1.abs_diff(robot.1))
-        .min()
-        .expect("min when shelters non-empty")
-}
-
 fn main() -> anyhow::Result<()> {
     for (file, input) in [
         ("input", include_str!("../input")),
@@ -165,22 +156,6 @@ fn main() -> anyhow::Result<()> {
                     dbg!(max_dist);
                     max_dist = dist;
                 }
-                //match visited.entry(next.clone()) {
-                //std::collections::hash_map::Entry::Occupied(mut occupied_entry) => {
-                //if *occupied_entry.get() > dist {
-                //occupied_entry.insert(dist);
-                //}
-                //}
-                //std::collections::hash_map::Entry::Vacant(vacant_entry) => {
-                //vacant_entry.insert(dist);
-                //}
-                //}
-                //visited.insert(next.clone(), dist);
-                //if dist > max_dist {
-                //max_dist = dist;
-                //dbg!(max_dist);
-                //}
-                //plot_region_with_state(&region, &next);
 
                 'directions: for (dx, dy) in [(0, 1), (0, -1), (1, 0), (-1, 0)] {
                     let mut next_state: VecType = smallvec::smallvec![];
@@ -210,6 +185,8 @@ fn main() -> anyhow::Result<()> {
                         sum += dist + 1;
                         break 'outer;
                     }
+                    // assumption: broadcast solutions don't deviate too much from the individual
+                    // solutions for single robots
                     if deviation > 30 {
                         continue 'directions;
                     }
@@ -220,28 +197,6 @@ fn main() -> anyhow::Result<()> {
                             todo.push_back((dist + 1, next_state));
                         }
                     }
-                    //match visited.get(&next_state) {
-                    //Some(other_dist) if *other_dist <= dist + 1 => {}
-                    //Some(_) => {
-                    //visited.insert(next_state.clone(), dist + 1);
-                    //let heur = dist
-                    //+ 1
-                    //+ next_state
-                    //.iter()
-                    //.map(|r| hamming_to_next_shelter(*r, &shelters) as u64)
-                    //.sum::<u64>();
-                    //todo.push(Reverse((heur, dist + 1, next_state)));
-                    //}
-                    //None => {
-                    //let heur = dist
-                    //+ 1
-                    //+ next_state
-                    //.iter()
-                    //.map(|r| hamming_to_next_shelter(*r, &shelters) as u64)
-                    //.sum::<u64>();
-                    //todo.push(Reverse((heur, dist + 1, next_state)));
-                    //}
-                    //}
                 }
             }
             if sum != 0 {
